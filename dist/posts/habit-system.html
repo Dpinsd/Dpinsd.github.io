@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="zh-CN" data-root="../" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>用系统代替意志力：我的 90 天记录实验 · 拾光志</title>
+  <meta name="description" content="不追求每天满分，只给每个目标设一个“最低限度”。90 天之后，我留下的不是漂亮的打卡表，而是一套不容易崩掉的生活节奏。">
+  <meta name="author" content="拾光人">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#f4efe5">
+  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.add('js');
+      try {
+        var saved = localStorage.getItem('sg-theme');
+        var theme = saved || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        root.dataset.theme = theme;
+      } catch (error) {}
+    })();
+  </script>
+  <link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="alternate" type="application/rss+xml" title="拾光志" href="../feed.xml">
+  <link rel="canonical" href="http://localhost:4173/posts/habit-system.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="拾光志">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="用系统代替意志力：我的 90 天记录实验 · 拾光志">
+  <meta property="og:description" content="不追求每天满分，只给每个目标设一个“最低限度”。90 天之后，我留下的不是漂亮的打卡表，而是一套不容易崩掉的生活节奏。">
+  <meta property="og:url" content="http://localhost:4173/posts/habit-system.html">
+  <meta property="og:image" content="http://localhost:4173/assets/images/og/cover-habits.jpg">
+  <meta property="og:image:alt" content="用系统代替意志力：我的 90 天记录实验 · 拾光志">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="用系统代替意志力：我的 90 天记录实验 · 拾光志">
+  <meta name="twitter:description" content="不追求每天满分，只给每个目标设一个“最低限度”。90 天之后，我留下的不是漂亮的打卡表，而是一套不容易崩掉的生活节奏。">
+  <meta name="twitter:image" content="http://localhost:4173/assets/images/og/cover-habits.jpg">
+  <meta name="twitter:image:alt" content="用系统代替意志力：我的 90 天记录实验 · 拾光志">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"用系统代替意志力：我的 90 天记录实验","description":"不追求每天满分，只给每个目标设一个“最低限度”。90 天之后，我留下的不是漂亮的打卡表，而是一套不容易崩掉的生活节奏。","datePublished":"2026-10-15","dateModified":"2026-10-15","inLanguage":"zh-CN","author":{"@type":"Person","name":"拾光人"},"publisher":{"@type":"Organization","name":"拾光志"},"mainEntityOfPage":"http://localhost:4173/posts/habit-system.html","image":"http://localhost:4173/assets/images/og/cover-habits.jpg","keywords":"习惯,方法"}</script>
+</head>
+<body class="page-post">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <div class="reading-progress" aria-hidden="true"><span id="readingBar"></span></div>
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">
+    <span class="brand-seal" aria-hidden="true">拾</span>
+    <span class="brand-text">
+      <strong>拾光志</strong>
+      <small>SHIGUANG JOURNAL</small>
+    </span>
+    <span class="sr-only">首页</span>
+  </a>
+      <nav class="site-nav" id="siteNav" aria-label="主导航"><a href="../index.html">首页</a><a href="../archive.html">归档</a><a href="../tags.html">标签</a><a href="../about.html">关于</a></nav>
+      <div class="header-actions">
+        <button class="search-trigger" id="searchOpen" type="button" aria-label="搜索文章" aria-haspopup="dialog">
+          <svg class="icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4.2-4.2"/></svg><span>搜索</span><kbd>/</kbd>
+        </button>
+        <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="切换显示模式" title="切换深浅色模式">
+          <svg class="icon icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"/></svg><svg class="icon icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"/></svg>
+        </button>
+        <button class="icon-btn nav-toggle" id="navToggle" type="button" aria-label="打开导航菜单" aria-controls="siteNav" aria-expanded="false">
+          <svg class="icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <article class="post">
+  <header class="post-header container">
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="../index.html">首页</a>
+      <span aria-hidden="true">/</span>
+      <a href="../archive.html">归档</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">成长</span>
+    </nav>
+    <div class="post-kicker">
+      <span class="pill pill--gold">成长</span>
+      <time datetime="2026-10-15">2026年10月15日</time>
+    </div>
+    <h1>用系统代替意志力：我的 90 天记录实验</h1>
+    <p class="post-deck">不追求每天满分，只给每个目标设一个“最低限度”。90 天之后，我留下的不是漂亮的打卡表，而是一套不容易崩掉的生活节奏。</p>
+    <div class="post-meta">
+      <div class="post-author-mini">
+        <span class="mini-seal" aria-hidden="true">拾</span>
+        <span class="post-author-text"><strong>拾光人</strong><small>作者</small></span>
+      </div>
+      <span class="meta-dot" aria-hidden="true"></span>
+      <span>约 3 分钟阅读</span>
+      <button class="copy-link-btn" type="button" data-copy-link>
+        <svg class="icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.07 0l2-2A5 5 0 0 0 12 4l-1 1"/><path d="M14 11a5 5 0 0 0-7.07 0l-2 2A5 5 0 0 0 12 20l1-1"/></svg><span class="copy-label">复制链接</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="post-cover container">
+    <img src="../assets/images/cover-habits.svg" alt="用系统代替意志力：我的 90 天记录实验 的封面" width="1200" height="760" fetchpriority="high" decoding="async">
+  </div>
+
+  <div class="post-layout container">
+    <aside class="post-aside" aria-label="文章侧栏">
+      <nav class="toc" aria-label="文章目录">
+        <p class="toc-title">目录</p>
+        <ol class="toc-list"><li><a class="toc-link" href="#section-1">意志力是波动的，系统才是稳定的</a></li><li><a class="toc-link" href="#section-2">把目标翻译成“最小动作”</a></li><li><a class="toc-link" href="#section-3">我的 90 天记录表</a></li><li><a class="toc-link" href="#section-4">允许中断，但要缩短中断</a></li><li><a class="toc-link" href="#section-5">90 天后，我留下了什么</a></li></ol>
+      </nav>
+    </aside>
+    <div class="post-main">
+      <details class="toc-mobile">
+        <summary>本文目录</summary>
+        <nav class="toc" aria-label="文章目录">
+        <p class="toc-title">目录</p>
+        <ol class="toc-list"><li><a class="toc-link" href="#section-1">意志力是波动的，系统才是稳定的</a></li><li><a class="toc-link" href="#section-2">把目标翻译成“最小动作”</a></li><li><a class="toc-link" href="#section-3">我的 90 天记录表</a></li><li><a class="toc-link" href="#section-4">允许中断，但要缩短中断</a></li><li><a class="toc-link" href="#section-5">90 天后，我留下了什么</a></li></ol>
+      </nav>
+      </details>
+      <div class="prose" id="article-content"><p>每年年初，我都会给自己列一份很像样的计划：早起、阅读、运动、写作。通常坚持不到两周，就会因为某一天加班或者睡过头而全盘放弃。</p>
+<p>后来我想明白了一件事：<strong>计划之所以容易崩，是因为它默认我每天的状态都一样。</strong> 可事实上，人的精力、情绪和时间每天都在波动。用一套固定的高标准去应对不固定的生活，失败几乎是必然的。</p>
+<p>于是有了这次 90 天实验。目标不是“每天都做到”，而是看看能不能设计一套在状态不好时也能继续运转的系统。</p>
+<h2 id="section-1">意志力是波动的，系统才是稳定的</h2><p>我给这次实验定了三条规则：</p>
+<ul>
+<li>每个习惯只设一个<strong>最低限度</strong>，低到即使很累也能完成。</li>
+<li>把动作绑定在已有的日常节点上，而不是靠临时决定。</li>
+<li>记录发生了什么，不评价自己做得够不够好。</li>
+</ul>
+<p>这三条规则里，最重要的是第一条。“读三十分钟书”是一个目标，而“读两页书”是一个最低限度。前者需要状态，后者只需要把书翻开。</p>
+<h2 id="section-2">把目标翻译成“最小动作”</h2><p>我保留了三个想长期做的习惯，并给它们分别设定了最低版本：</p>
+<ul>
+<li><strong>阅读</strong>：不规定页数，只要求睡前翻开书，读两页。</li>
+<li><strong>快走</strong>：不要求去健身房，午饭后绕楼走十五分钟。</li>
+<li><strong>写作</strong>：不要求成篇，早上到工位后先写两百字。</li>
+</ul>
+<p>这些动作小到几乎不需要动员。但有意思的是，一旦开始了，我经常会自动多做一些：读了两页，顺手又读了一章；走了十五分钟，觉得天气不错，就多绕一圈。</p>
+<p>启动比坚持更难。系统的作用，就是把启动的门槛降到足够低。</p>
+<h2 id="section-3">我的 90 天记录表</h2><p>我在墙上贴了一张很大的日历，每天只做三件事：完成就画勾，只完成最低限度就画一个点，没做就留白。没有补卡，也没有“连续打卡多少天”的数字。</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="数据表格"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>最低标准</th>
+<th>触发时机</th>
+<th>记录方式</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>阅读</td>
+<td>睡前读两页</td>
+<td>洗漱后坐到床边</td>
+<td>纸质日历画勾</td>
+</tr>
+<tr>
+<td>快走</td>
+<td>午饭后走十五分钟</td>
+<td>吃完午饭回到工位前</td>
+<td>手机步数 + 画点</td>
+</tr>
+<tr>
+<td>写作</td>
+<td>早上写两百字</td>
+<td>到工位后、打开邮箱前</td>
+<td>文档日期</td>
+</tr>
+</tbody></table></div>
+<p>这张表最大的好处是诚实。它让我清楚地看到，自己并不是“每天都做到”的人，但也没有想象中那么容易被击垮。</p>
+<h2 id="section-4">允许中断，但要缩短中断</h2><p>前三十天里，我停过好几次。有一次连续四天没有写作，因为项目上线，每天回家只想躺着。</p>
+<p>过去的我大概会在这里宣布“这次又失败了”，然后把整张计划表撕掉。但这次我只做了一件事：<strong>第二天把中断补到最短。</strong> 不补卡，不报复性加班，只是重新做一次最低限度。</p>
+<p>90 天结束时，我粗略算了一下，三个习惯的平均完成率大概在七成左右。这个数字不算漂亮，却足够真实。更重要的是，中断之后重新开始的时间，从过去的“下个月再说”，缩短到了“明天”。</p>
+<h2 id="section-5">90 天后，我留下了什么</h2><p>墙上的日历最后被取了下来，上面有勾、有点，也有不少空白。但有些东西留下来了：</p>
+<ul>
+<li>睡前不翻两页书，会觉得少了点什么。</li>
+<li>午饭后站起来走一走，下午的精神确实好一些。</li>
+<li>写作不再需要等到“有灵感”，坐下来写，灵感常常会自己出现。</li>
+</ul>
+<p>我不再把这些叫作“坚持”，更愿意把它们叫作<strong>默认选项</strong>。当一个动作不再需要每次重新做决定，它才真正进入了生活。</p>
+<blockquote>
+<p>系统的意义，不是让你永不中断，而是让中断之后，你依然知道下一步该往哪里走。</p>
+</blockquote>
+<p>如果你也想开始一个小实验，不妨把目标改得小一点，再小一点。小到你觉得“这也算吗”的程度，然后试着自己回答：如果它真的算，三个月后的你会变成什么样？</p>
+</div>
+      <p class="post-endnote">谢谢你读到这里。</p>
+      <div class="post-end">
+        <span class="post-end-label">标签</span>
+        <a class="tag-chip" href="../tags.html#tag-8">习惯</a><a class="tag-chip" href="../tags.html#tag-0">方法</a>
+      </div>
+    </div>
+  </div>
+</article>
+
+<section class="post-footer" aria-label="文章结尾">
+  <div class="container narrow">
+    <div class="author-card">
+      <div class="author-avatar" aria-hidden="true">拾</div>
+      <div class="author-body">
+        <p class="author-card-label">Written by</p>
+        <h2>拾光人</h2>
+        <p>白天写代码，晚上写点字。相信缓慢积累的力量。</p>
+      </div>
+      <a class="author-link text-link" href="../about.html">关于我 <svg class="icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <nav class="post-nav" aria-label="相邻文章">
+      <a class="post-nav-item post-nav-item--prev" href="city-morning.html"><span class="post-nav-label"><svg class="icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg> 上一篇</span><span class="post-nav-title">城市漫步：在上海的清晨收集五个瞬间</span></a><a class="post-nav-item post-nav-item--next" href="cooking-as-engineering.html"><span class="post-nav-label">下一篇 <svg class="icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="post-nav-title">厨房里的工程学：从零做一顿饭的四个变量</span></a>
+    </nav>
+  </div>
+</section>
+  </main>
+  <footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="../index.html">
+    <span class="brand-seal" aria-hidden="true">拾</span>
+    <span class="brand-text">
+      <strong>拾光志</strong>
+      <small>SHIGUANG JOURNAL</small>
+    </span>
+    <span class="sr-only">首页</span>
+  </a>
+        <p class="footer-tagline">拾光志是一个关于代码、阅读与生活观察的独立博客。愿这里的文字，能陪你安静地读完几分钟。</p>
+        <div class="footer-socials"><a class="social-link" href="https://github.com/your-name" aria-label="GitHub" title="GitHub" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="currentColor" stroke="none"><path d="M12 .8C5.7.8.6 5.9.6 12.2c0 5 3.2 9.3 7.7 10.8.6.1.8-.2.8-.5v-2c-3.1.7-3.8-1.3-3.8-1.3-.5-1.3-1.2-1.7-1.2-1.7-1-.7.1-.7.1-.7 1.1.1 1.7 1.1 1.7 1.1 1 1.7 2.6 1.2 3.2.9.1-.7.4-1.2.7-1.5-2.5-.3-5.1-1.2-5.1-5.5 0-1.2.4-2.2 1.1-3-.1-.3-.5-1.4.1-2.9 0 0 1-.3 3.1 1.2a10.8 10.8 0 0 1 5.6 0c2.1-1.5 3.1-1.2 3.1-1.2.6 1.5.2 2.6.1 2.9.7.8 1.1 1.8 1.1 3 0 4.3-2.6 5.2-5.1 5.5.4.3.8 1 .8 2.1v3.1c0 .3.2.6.8.5a11.4 11.4 0 0 0 7.7-10.8C23.4 5.9 18.3.8 12 .8Z"/></svg></a><a class="social-link" href="mailto:hello@example.com" aria-label="邮箱" title="邮箱"><svg class="icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a><a class="social-link" href="../feed.xml" aria-label="RSS 订阅" title="RSS 订阅"><svg class="icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle cx="5" cy="19" r="1.5" fill="currentColor" stroke="none"/></svg></a></div>
+      </div>
+      <div class="footer-col">
+        <h3>浏览</h3>
+        <ul><li><a href="../index.html">首页</a></li><li><a href="../archive.html">归档</a></li><li><a href="../tags.html">标签</a></li><li><a href="../about.html">关于</a></li></ul>
+      </div>
+      <div class="footer-col footer-col--recent">
+        <h3>最近更新</h3>
+        <ul class="footer-posts"><li><a href="../posts/building-blog-on-github-pages.html">把博客安放在 GitHub Pages：一份零成本的长期主义实践</a></li><li><a href="../posts/reading-order.html">在信息洪流里，重建自己的阅读秩序</a></li><li><a href="../posts/css-container-queries.html">CSS 容器查询入门：让组件真正学会自适应</a></li></ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 拾光志 · 慢一点，把日子写成文章。</p>
+      <p>用 Markdown 写作 · 在 GitHub Pages 生长</p>
+    </div>
+  </div>
+</footer>
+  <button class="to-top" id="toTop" type="button" aria-label="回到顶部" title="回到顶部"><svg class="icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+  <dialog class="search-dialog" id="searchDialog" aria-labelledby="searchTitle">
+  <div class="search-panel">
+    <h2 class="sr-only" id="searchTitle">搜索文章</h2>
+    <div class="search-bar" role="search">
+      <svg class="icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4.2-4.2"/></svg>
+      <input id="searchInput" type="search" placeholder="搜索标题、标签或关键词…" aria-label="搜索文章" autocomplete="off" spellcheck="false" enterkeyhint="search">
+      <button class="search-close" id="searchClose" type="button" aria-label="关闭搜索">关闭</button>
+    </div>
+    <div class="search-body">
+      <p class="search-hint" id="searchHint">输入关键词开始搜索，或试试这些标签：</p>
+      <div class="search-suggestions" id="searchSuggestions"></div>
+      <div class="search-results" id="searchResults" aria-live="polite"></div>
+    </div>
+  </div>
+</dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="../assets/js/search-index.js" defer></script>
+  <script src="../assets/js/main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="zh-CN" data-root="../" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CSS 容器查询入门：让组件真正学会自适应 · 拾光志</title>
+  <meta name="description" content="媒体查询关心的是屏幕，容器查询关心的是“我所在的空间”。这一个视角的转变，让卡片组件第一次真正拥有了自己的响应式逻辑。">
+  <meta name="author" content="拾光人">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#f4efe5">
+  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.add('js');
+      try {
+        var saved = localStorage.getItem('sg-theme');
+        var theme = saved || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        root.dataset.theme = theme;
+      } catch (error) {}
+    })();
+  </script>
+  <link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="alternate" type="application/rss+xml" title="拾光志" href="../feed.xml">
+  <link rel="canonical" href="http://localhost:4173/posts/css-container-queries.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="拾光志">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="CSS 容器查询入门：让组件真正学会自适应 · 拾光志">
+  <meta property="og:description" content="媒体查询关心的是屏幕，容器查询关心的是“我所在的空间”。这一个视角的转变，让卡片组件第一次真正拥有了自己的响应式逻辑。">
+  <meta property="og:url" content="http://localhost:4173/posts/css-container-queries.html">
+  <meta property="og:image" content="http://localhost:4173/assets/images/og/cover-css.jpg">
+  <meta property="og:image:alt" content="CSS 容器查询入门：让组件真正学会自适应 · 拾光志">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="CSS 容器查询入门：让组件真正学会自适应 · 拾光志">
+  <meta name="twitter:description" content="媒体查询关心的是屏幕，容器查询关心的是“我所在的空间”。这一个视角的转变，让卡片组件第一次真正拥有了自己的响应式逻辑。">
+  <meta name="twitter:image" content="http://localhost:4173/assets/images/og/cover-css.jpg">
+  <meta name="twitter:image:alt" content="CSS 容器查询入门：让组件真正学会自适应 · 拾光志">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"CSS 容器查询入门：让组件真正学会自适应","description":"媒体查询关心的是屏幕，容器查询关心的是“我所在的空间”。这一个视角的转变，让卡片组件第一次真正拥有了自己的响应式逻辑。","datePublished":"2026-11-21","dateModified":"2026-11-21","inLanguage":"zh-CN","author":{"@type":"Person","name":"拾光人"},"publisher":{"@type":"Organization","name":"拾光志"},"mainEntityOfPage":"http://localhost:4173/posts/css-container-queries.html","image":"http://localhost:4173/assets/images/og/cover-css.jpg","keywords":"CSS,前端"}</script>
+</head>
+<body class="page-post">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <div class="reading-progress" aria-hidden="true"><span id="readingBar"></span></div>
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">
+    <span class="brand-seal" aria-hidden="true">拾</span>
+    <span class="brand-text">
+      <strong>拾光志</strong>
+      <small>SHIGUANG JOURNAL</small>
+    </span>
+    <span class="sr-only">首页</span>
+  </a>
+      <nav class="site-nav" id="siteNav" aria-label="主导航"><a href="../index.html">首页</a><a href="../archive.html">归档</a><a href="../tags.html">标签</a><a href="../about.html">关于</a></nav>
+      <div class="header-actions">
+        <button class="search-trigger" id="searchOpen" type="button" aria-label="搜索文章" aria-haspopup="dialog">
+          <svg class="icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4.2-4.2"/></svg><span>搜索</span><kbd>/</kbd>
+        </button>
+        <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="切换显示模式" title="切换深浅色模式">
+          <svg class="icon icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"/></svg><svg class="icon icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"/></svg>
+        </button>
+        <button class="icon-btn nav-toggle" id="navToggle" type="button" aria-label="打开导航菜单" aria-controls="siteNav" aria-expanded="false">
+          <svg class="icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <article class="post">
+  <header class="post-header container">
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="../index.html">首页</a>
+      <span aria-hidden="true">/</span>
+      <a href="../archive.html">归档</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">技术</span>
+    </nav>
+    <div class="post-kicker">
+      <span class="pill pill--tech">技术</span>
+      <time datetime="2026-11-21">2026年11月21日</time>
+    </div>
+    <h1>CSS 容器查询入门：让组件真正学会自适应</h1>
+    <p class="post-deck">媒体查询关心的是屏幕，容器查询关心的是“我所在的空间”。这一个视角的转变，让卡片组件第一次真正拥有了自己的响应式逻辑。</p>
+    <div class="post-meta">
+      <div class="post-author-mini">
+        <span class="mini-seal" aria-hidden="true">拾</span>
+        <span class="post-author-text"><strong>拾光人</strong><small>作者</small></span>
+      </div>
+      <span class="meta-dot" aria-hidden="true"></span>
+      <span>约 3 分钟阅读</span>
+      <button class="copy-link-btn" type="button" data-copy-link>
+        <svg class="icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.07 0l2-2A5 5 0 0 0 12 4l-1 1"/><path d="M14 11a5 5 0 0 0-7.07 0l-2 2A5 5 0 0 0 12 20l1-1"/></svg><span class="copy-label">复制链接</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="post-cover container">
+    <img src="../assets/images/cover-css.svg" alt="CSS 容器查询入门：让组件真正学会自适应 的封面" width="1200" height="760" fetchpriority="high" decoding="async">
+  </div>
+
+  <div class="post-layout container">
+    <aside class="post-aside" aria-label="文章侧栏">
+      <nav class="toc" aria-label="文章目录">
+        <p class="toc-title">目录</p>
+        <ol class="toc-list"><li><a class="toc-link" href="#section-1">从媒体查询到容器查询</a></li><li><a class="toc-link" href="#section-2">容器查询单位：cqw 和 cqh</a></li><li><a class="toc-link" href="#section-3">什么时候还应该用媒体查询</a></li><li><a class="toc-link" href="#section-4">两个实际会踩的坑</a></li><li><a class="toc-link" href="#section-5">换一个视角看响应式</a></li></ol>
+      </nav>
+    </aside>
+    <div class="post-main">
+      <details class="toc-mobile">
+        <summary>本文目录</summary>
+        <nav class="toc" aria-label="文章目录">
+        <p class="toc-title">目录</p>
+        <ol class="toc-list"><li><a class="toc-link" href="#section-1">从媒体查询到容器查询</a></li><li><a class="toc-link" href="#section-2">容器查询单位：cqw 和 cqh</a></li><li><a class="toc-link" href="#section-3">什么时候还应该用媒体查询</a></li><li><a class="toc-link" href="#section-4">两个实际会踩的坑</a></li><li><a class="toc-link" href="#section-5">换一个视角看响应式</a></li></ol>
+      </nav>
+      </details>
+      <div class="prose" id="article-content"><p>做组件库的时候，我最常遇到的一个尴尬是：同一个卡片，放在宽屏的侧栏里显得局促，放到窄屏的主内容区里却又空空荡荡。媒体查询知道屏幕有多宽，却不知道这张卡片自己有多宽。</p>
+<p>容器查询解决的正是这个问题。它让组件不再向浏览器询问“窗口多大”，而是先看看“我所在的空间有多大”。</p>
+<h2 id="section-1">从媒体查询到容器查询</h2><p>过去的响应式写法通常是这样的：</p>
+<pre tabindex="0"><code class="hljs language-css"><span class="hljs-selector-class">.card</span> {
+  <span class="hljs-attribute">display</span>: block;
+  <span class="hljs-attribute">padding</span>: <span class="hljs-number">16px</span>;
+}
+
+<span class="hljs-keyword">@media</span> (<span class="hljs-attribute">min-width</span>: <span class="hljs-number">768px</span>) {
+  <span class="hljs-selector-class">.card</span> {
+    <span class="hljs-attribute">display</span>: grid;
+    <span class="hljs-attribute">grid-template-columns</span>: <span class="hljs-number">160px</span> <span class="hljs-number">1</span>fr;
+  }
+}
+</code></pre><p>这段代码默认了一件并不总是成立的事：卡片所在的容器宽度，和浏览器窗口宽度大致同步。一旦这个假设被打破，比如卡片被放进两栏布局中的侧栏，媒体查询给出的样式就会显得不合时宜。</p>
+<p>容器查询需要先声明一个查询容器，再让后代元素根据它的尺寸调整：</p>
+<pre tabindex="0"><code class="hljs language-css"><span class="hljs-selector-class">.card-list</span> {
+  <span class="hljs-attribute">display</span>: grid;
+  <span class="hljs-attribute">grid-template-columns</span>: <span class="hljs-built_in">repeat</span>(auto-fit, <span class="hljs-built_in">minmax</span>(<span class="hljs-number">260px</span>, <span class="hljs-number">1</span>fr));
+  <span class="hljs-attribute">gap</span>: <span class="hljs-number">24px</span>;
+}
+
+<span class="hljs-selector-class">.card</span> {
+  <span class="hljs-attribute">container-type</span>: inline-size;
+  <span class="hljs-attribute">container-name</span>: card;
+  <span class="hljs-attribute">padding</span>: <span class="hljs-number">16px</span>;
+}
+
+<span class="hljs-keyword">@container</span> card (<span class="hljs-attribute">min-width</span>: <span class="hljs-number">420px</span>) {
+  <span class="hljs-selector-class">.card__inner</span> {
+    <span class="hljs-attribute">display</span>: grid;
+    <span class="hljs-attribute">grid-template-columns</span>: <span class="hljs-number">160px</span> <span class="hljs-number">1</span>fr;
+    <span class="hljs-attribute">gap</span>: <span class="hljs-number">20px</span>;
+  }
+}
+</code></pre><p>这里的关键是 <code>container-type: inline-size</code>：浏览器会把这个元素当作一个可查询的容器，并让 <code>@container</code> 规则根据它的内联尺寸（也就是横向书写模式下的宽度）生效。</p>
+<p>容器本身不能被它自己的查询规则选中。容器查询只能作用于容器的后代元素，因此我通常会在 <code>.card</code> 里再放一层 <code>.card__inner</code>，把内部布局交给它。</p>
+<h2 id="section-2">容器查询单位：cqw 和 cqh</h2><p>除了条件判断，容器查询还带来了自己的长度单位。<code>cqw</code> 表示查询容器宽度的 1%，<code>cqh</code> 表示高度的 1%。这对做组件内部的流式排版很有用：</p>
+<pre tabindex="0"><code class="hljs language-css"><span class="hljs-selector-class">.card__title</span> {
+  <span class="hljs-attribute">font-size</span>: <span class="hljs-built_in">clamp</span>(<span class="hljs-number">1.1rem</span>, <span class="hljs-number">4cqw</span>, <span class="hljs-number">1.6rem</span>);
+  <span class="hljs-attribute">line-height</span>: <span class="hljs-number">1.35</span>;
+}
+</code></pre><p>当卡片变宽时，标题会平滑地放大，但不会无限增长；当卡片被放进窄侧栏时，标题也会自动收回来。相比在几个断点之间跳跃，这种连续的缩放更自然。</p>
+<p>需要注意的是，容器查询单位会寻找最近的查询容器。如果当前元素没有符合条件的祖先容器，它会回退到视口单位。因此，为容器起一个明确的名字，并在使用单位时确认层级，能省掉很多调试时间。</p>
+<h2 id="section-3">什么时候还应该用媒体查询</h2><p>容器查询不是媒体查询的替代品。它们关心的是两件不同的事：</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="数据表格"><table>
+<thead>
+<tr>
+<th>场景</th>
+<th>更适合的方案</th>
+<th>原因</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>组件内部的布局变化</td>
+<td>容器查询</td>
+<td>取决于组件可用宽度，而不是屏幕宽度</td>
+</tr>
+<tr>
+<td>页面整体栅格与导航折叠</td>
+<td>媒体查询</td>
+<td>它本质上是页面级布局问题</td>
+</tr>
+<tr>
+<td>打印、深浅色、减少动效</td>
+<td>媒体查询</td>
+<td>它对应设备能力与用户偏好</td>
+</tr>
+<tr>
+<td>组件字号随容器缩放</td>
+<td>容器查询单位</td>
+<td>与组件自身尺寸直接相关</td>
+</tr>
+</tbody></table></div>
+<p>我的习惯是：<strong>页面级用媒体查询，组件级用容器查询。</strong> 两者混用并不冲突，反而能让职责更清晰。</p>
+<h2 id="section-4">两个实际会踩的坑</h2><p>第一，容器类型会带来尺寸约束。<code>container-type: inline-size</code> 会让元素的内联尺寸不再由内容决定；如果把查询容器用在一个依赖内容宽度收缩的元素上，就可能出现意料之外的布局变化。我的做法是只把它加在本来就是块级布局、宽度由父级给定的组件上。</p>
+<p>第二，不要忘了给容器命名。当页面里嵌套了多个查询容器时，<code>@container (min-width: 420px)</code> 很容易命中错误的祖先。写清楚 <code>container-name</code>，规则读起来也更像一段自解释的文档。</p>
+<h2 id="section-5">换一个视角看响应式</h2><p>容器查询真正改变的不是某一行 CSS，而是我们设计组件时的思考顺序：先让组件在任意宽度下都能成立，再让页面去安排它们的位置。</p>
+<p>当组件拥有了自己的响应式逻辑，页面布局就可以更自由地组合。你不需要再为每个使用场景重新写一套媒体查询，只需要把组件放进它该在的空间里。</p>
+<p>如果你平时也在写 JavaScript，可以接着读 <a href="../posts/javascript-async-models.html">《JavaScript 异步的三种心智模型》</a>，换个角度看看“等待”这件事。</p>
+</div>
+      <p class="post-endnote">谢谢你读到这里。</p>
+      <div class="post-end">
+        <span class="post-end-label">标签</span>
+        <a class="tag-chip" href="../tags.html#tag-10">CSS</a><a class="tag-chip" href="../tags.html#tag-1">前端</a>
+      </div>
+    </div>
+  </div>
+</article>
+
+<section class="post-footer" aria-label="文章结尾">
+  <div class="container narrow">
+    <div class="author-card">
+      <div class="author-avatar" aria-hidden="true">拾</div>
+      <div class="author-body">
+        <p class="author-card-label">Written by</p>
+        <h2>拾光人</h2>
+        <p>白天写代码，晚上写点字。相信缓慢积累的力量。</p>
+      </div>
+      <a class="author-link text-link" href="../about.html">关于我 <svg class="icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <nav class="post-nav" aria-label="相邻文章">
+      <a class="post-nav-item post-nav-item--prev" href="reading-order.html"><span class="post-nav-label"><svg class="icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg> 上一篇</span><span class="post-nav-title">在信息洪流里，重建自己的阅读秩序</span></a><a class="post-nav-item post-nav-item--next" href="city-morning.html"><span class="post-nav-label">下一篇 <svg class="icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="post-nav-title">城市漫步：在上海的清晨收集五个瞬间</span></a>
+    </nav>
+  </div>
+</section>
+  </main>
+  <footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="../index.html">
+    <span class="brand-seal" aria-hidden="true">拾</span>
+    <span class="brand-text">
+      <strong>拾光志</strong>
+      <small>SHIGUANG JOURNAL</small>
+    </span>
+    <span class="sr-only">首页</span>
+  </a>
+        <p class="footer-tagline">拾光志是一个关于代码、阅读与生活观察的独立博客。愿这里的文字，能陪你安静地读完几分钟。</p>
+        <div class="footer-socials"><a class="social-link" href="https://github.com/your-name" aria-label="GitHub" title="GitHub" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="currentColor" stroke="none"><path d="M12 .8C5.7.8.6 5.9.6 12.2c0 5 3.2 9.3 7.7 10.8.6.1.8-.2.8-.5v-2c-3.1.7-3.8-1.3-3.8-1.3-.5-1.3-1.2-1.7-1.2-1.7-1-.7.1-.7.1-.7 1.1.1 1.7 1.1 1.7 1.1 1 1.7 2.6 1.2 3.2.9.1-.7.4-1.2.7-1.5-2.5-.3-5.1-1.2-5.1-5.5 0-1.2.4-2.2 1.1-3-.1-.3-.5-1.4.1-2.9 0 0 1-.3 3.1 1.2a10.8 10.8 0 0 1 5.6 0c2.1-1.5 3.1-1.2 3.1-1.2.6 1.5.2 2.6.1 2.9.7.8 1.1 1.8 1.1 3 0 4.3-2.6 5.2-5.1 5.5.4.3.8 1 .8 2.1v3.1c0 .3.2.6.8.5a11.4 11.4 0 0 0 7.7-10.8C23.4 5.9 18.3.8 12 .8Z"/></svg></a><a class="social-link" href="mailto:hello@example.com" aria-label="邮箱" title="邮箱"><svg class="icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a><a class="social-link" href="../feed.xml" aria-label="RSS 订阅" title="RSS 订阅"><svg class="icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle cx="5" cy="19" r="1.5" fill="currentColor" stroke="none"/></svg></a></div>
+      </div>
+      <div class="footer-col">
+        <h3>浏览</h3>
+        <ul><li><a href="../index.html">首页</a></li><li><a href="../archive.html">归档</a></li><li><a href="../tags.html">标签</a></li><li><a href="../about.html">关于</a></li></ul>
+      </div>
+      <div class="footer-col footer-col--recent">
+        <h3>最近更新</h3>
+        <ul class="footer-posts"><li><a href="../posts/building-blog-on-github-pages.html">把博客安放在 GitHub Pages：一份零成本的长期主义实践</a></li><li><a href="../posts/reading-order.html">在信息洪流里，重建自己的阅读秩序</a></li><li><a href="../posts/css-container-queries.html">CSS 容器查询入门：让组件真正学会自适应</a></li></ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 拾光志 · 慢一点，把日子写成文章。</p>
+      <p>用 Markdown 写作 · 在 GitHub Pages 生长</p>
+    </div>
+  </div>
+</footer>
+  <button class="to-top" id="toTop" type="button" aria-label="回到顶部" title="回到顶部"><svg class="icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+  <dialog class="search-dialog" id="searchDialog" aria-labelledby="searchTitle">
+  <div class="search-panel">
+    <h2 class="sr-only" id="searchTitle">搜索文章</h2>
+    <div class="search-bar" role="search">
+      <svg class="icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4.2-4.2"/></svg>
+      <input id="searchInput" type="search" placeholder="搜索标题、标签或关键词…" aria-label="搜索文章" autocomplete="off" spellcheck="false" enterkeyhint="search">
+      <button class="search-close" id="searchClose" type="button" aria-label="关闭搜索">关闭</button>
+    </div>
+    <div class="search-body">
+      <p class="search-hint" id="searchHint">输入关键词开始搜索，或试试这些标签：</p>
+      <div class="search-suggestions" id="searchSuggestions"></div>
+      <div class="search-results" id="searchResults" aria-live="polite"></div>
+    </div>
+  </div>
+</dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="../assets/js/search-index.js" defer></script>
+  <script src="../assets/js/main.js" defer></script>
+</body>
+</html>

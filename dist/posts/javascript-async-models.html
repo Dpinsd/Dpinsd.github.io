@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="zh-CN" data-root="../" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JavaScript 异步的三种心智模型 · 拾光志</title>
+  <meta name="description" content="回调、Promise、async/await，并不只是三套语法。它们代表了对“未来才会发生的事情”的三种不同想象方式。">
+  <meta name="author" content="拾光人">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#f4efe5">
+  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.add('js');
+      try {
+        var saved = localStorage.getItem('sg-theme');
+        var theme = saved || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        root.dataset.theme = theme;
+      } catch (error) {}
+    })();
+  </script>
+  <link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="alternate" type="application/rss+xml" title="拾光志" href="../feed.xml">
+  <link rel="canonical" href="http://localhost:4173/posts/javascript-async-models.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="拾光志">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="JavaScript 异步的三种心智模型 · 拾光志">
+  <meta property="og:description" content="回调、Promise、async/await，并不只是三套语法。它们代表了对“未来才会发生的事情”的三种不同想象方式。">
+  <meta property="og:url" content="http://localhost:4173/posts/javascript-async-models.html">
+  <meta property="og:image" content="http://localhost:4173/assets/images/og/cover-async.jpg">
+  <meta property="og:image:alt" content="JavaScript 异步的三种心智模型 · 拾光志">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="JavaScript 异步的三种心智模型 · 拾光志">
+  <meta name="twitter:description" content="回调、Promise、async/await，并不只是三套语法。它们代表了对“未来才会发生的事情”的三种不同想象方式。">
+  <meta name="twitter:image" content="http://localhost:4173/assets/images/og/cover-async.jpg">
+  <meta name="twitter:image:alt" content="JavaScript 异步的三种心智模型 · 拾光志">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"JavaScript 异步的三种心智模型","description":"回调、Promise、async/await，并不只是三套语法。它们代表了对“未来才会发生的事情”的三种不同想象方式。","datePublished":"2026-09-09","dateModified":"2026-09-09","inLanguage":"zh-CN","author":{"@type":"Person","name":"拾光人"},"publisher":{"@type":"Organization","name":"拾光志"},"mainEntityOfPage":"http://localhost:4173/posts/javascript-async-models.html","image":"http://localhost:4173/assets/images/og/cover-async.jpg","keywords":"JavaScript,前端"}</script>
+</head>
+<body class="page-post">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <div class="reading-progress" aria-hidden="true"><span id="readingBar"></span></div>
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">
+    <span class="brand-seal" aria-hidden="true">拾</span>
+    <span class="brand-text">
+      <strong>拾光志</strong>
+      <small>SHIGUANG JOURNAL</small>
+    </span>
+    <span class="sr-only">首页</span>
+  </a>
+      <nav class="site-nav" id="siteNav" aria-label="主导航"><a href="../index.html">首页</a><a href="../archive.html">归档</a><a href="../tags.html">标签</a><a href="../about.html">关于</a></nav>
+      <div class="header-actions">
+        <button class="search-trigger" id="searchOpen" type="button" aria-label="搜索文章" aria-haspopup="dialog">
+          <svg class="icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4.2-4.2"/></svg><span>搜索</span><kbd>/</kbd>
+        </button>
+        <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="切换显示模式" title="切换深浅色模式">
+          <svg class="icon icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"/></svg><svg class="icon icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"/></svg>
+        </button>
+        <button class="icon-btn nav-toggle" id="navToggle" type="button" aria-label="打开导航菜单" aria-controls="siteNav" aria-expanded="false">
+          <svg class="icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <article class="post">
+  <header class="post-header container">
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="../index.html">首页</a>
+      <span aria-hidden="true">/</span>
+      <a href="../archive.html">归档</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">技术</span>
+    </nav>
+    <div class="post-kicker">
+      <span class="pill pill--tech">技术</span>
+      <time datetime="2026-09-09">2026年9月9日</time>
+    </div>
+    <h1>JavaScript 异步的三种心智模型</h1>
+    <p class="post-deck">回调、Promise、async/await，并不只是三套语法。它们代表了对“未来才会发生的事情”的三种不同想象方式。</p>
+    <div class="post-meta">
+      <div class="post-author-mini">
+        <span class="mini-seal" aria-hidden="true">拾</span>
+        <span class="post-author-text"><strong>拾光人</strong><small>作者</small></span>
+      </div>
+      <span class="meta-dot" aria-hidden="true"></span>
+      <span>约 3 分钟阅读</span>
+      <button class="copy-link-btn" type="button" data-copy-link>
+        <svg class="icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.07 0l2-2A5 5 0 0 0 12 4l-1 1"/><path d="M14 11a5 5 0 0 0-7.07 0l-2 2A5 5 0 0 0 12 20l1-1"/></svg><span class="copy-label">复制链接</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="post-cover container">
+    <img src="../assets/images/cover-async.svg" alt="JavaScript 异步的三种心智模型 的封面" width="1200" height="760" fetchpriority="high" decoding="async">
+  </div>
+
+  <div class="post-layout container">
+    <aside class="post-aside" aria-label="文章侧栏">
+      <nav class="toc" aria-label="文章目录">
+        <p class="toc-title">目录</p>
+        <ol class="toc-list"><li><a class="toc-link" href="#section-1">模型一：回调——把后续动作交出去</a></li><li><a class="toc-link" href="#section-2">模型二：Promise——把未来值装进盒子</a></li><li><a class="toc-link" href="#section-3">模型三：async / await——用同步的写法组织异步</a></li><li><a class="toc-link" href="#section-4">三者不是互相替代</a></li><li><a class="toc-link" href="#section-5">最后：事件循环在背后做什么</a></li></ol>
+      </nav>
+    </aside>
+    <div class="post-main">
+      <details class="toc-mobile">
+        <summary>本文目录</summary>
+        <nav class="toc" aria-label="文章目录">
+        <p class="toc-title">目录</p>
+        <ol class="toc-list"><li><a class="toc-link" href="#section-1">模型一：回调——把后续动作交出去</a></li><li><a class="toc-link" href="#section-2">模型二：Promise——把未来值装进盒子</a></li><li><a class="toc-link" href="#section-3">模型三：async / await——用同步的写法组织异步</a></li><li><a class="toc-link" href="#section-4">三者不是互相替代</a></li><li><a class="toc-link" href="#section-5">最后：事件循环在背后做什么</a></li></ol>
+      </nav>
+      </details>
+      <div class="prose" id="article-content"><p>初学 JavaScript 的时候，我一直觉得异步是一件很“玄”的事：代码明明从上往下写，执行顺序却总是不按套路出牌。</p>
+<p>后来我才慢慢明白，理解异步的关键不是背 API，而是建立正确的心智模型：当一件事现在完成不了、未来才会有结果时，代码该如何表达它？</p>
+<p>JavaScript 先后给出了三种答案。</p>
+<h2 id="section-1">模型一：回调——把后续动作交出去</h2><p>最直接的想法是：既然结果还没出来，那就先约定好“结果出来之后要做什么”。</p>
+<pre tabindex="0"><code class="hljs language-js"><span class="hljs-keyword">function</span> <span class="hljs-title function_">loadUser</span>(<span class="hljs-params">id, callback</span>) {
+  <span class="hljs-built_in">setTimeout</span>(<span class="hljs-function">() =&gt;</span> {
+    <span class="hljs-title function_">callback</span>(<span class="hljs-literal">null</span>, { id, <span class="hljs-attr">name</span>: <span class="hljs-string">&#x27;小林&#x27;</span> });
+  }, <span class="hljs-number">300</span>);
+}
+
+<span class="hljs-title function_">loadUser</span>(<span class="hljs-number">42</span>, <span class="hljs-function">(<span class="hljs-params">error, user</span>) =&gt;</span> {
+  <span class="hljs-keyword">if</span> (error) {
+    <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">error</span>(error);
+    <span class="hljs-keyword">return</span>;
+  }
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">`你好，<span class="hljs-subst">${user.name}</span>`</span>);
+});
+</code></pre><p>回调模型很符合直觉：把函数当作参数传进去，等合适的时机再调用它。但它也有一个明显的代价：<strong>控制流会被拆散。</strong></p>
+<p>一旦有多个异步步骤需要依次执行，回调就会一层层嵌套；而错误处理必须在每一层重复。这就是常说的“回调地狱”。</p>
+<h2 id="section-2">模型二：Promise——把未来值装进盒子</h2><p>Promise 换了一个角度：不再传递“接下来做什么”，而是先返回一个代表未来结果的对象。你可以把它想象成一个盒子，里面最终会装着一个值，或者一个错误。</p>
+<pre tabindex="0"><code class="hljs language-js"><span class="hljs-keyword">function</span> <span class="hljs-title function_">loadUser</span>(<span class="hljs-params">id</span>) {
+  <span class="hljs-keyword">return</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">Promise</span>(<span class="hljs-function">(<span class="hljs-params">resolve, reject</span>) =&gt;</span> {
+    <span class="hljs-built_in">setTimeout</span>(<span class="hljs-function">() =&gt;</span> {
+      <span class="hljs-keyword">if</span> (!id) {
+        <span class="hljs-title function_">reject</span>(<span class="hljs-keyword">new</span> <span class="hljs-title class_">Error</span>(<span class="hljs-string">&#x27;缺少用户 ID&#x27;</span>));
+        <span class="hljs-keyword">return</span>;
+      }
+      <span class="hljs-title function_">resolve</span>({ id, <span class="hljs-attr">name</span>: <span class="hljs-string">&#x27;小林&#x27;</span> });
+    }, <span class="hljs-number">300</span>);
+  });
+}
+
+<span class="hljs-title function_">loadUser</span>(<span class="hljs-number">42</span>)
+  .<span class="hljs-title function_">then</span>(<span class="hljs-function">(<span class="hljs-params">user</span>) =&gt;</span> {
+    <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">`你好，<span class="hljs-subst">${user.name}</span>`</span>);
+  })
+  .<span class="hljs-title function_">catch</span>(<span class="hljs-variable language_">console</span>.<span class="hljs-property">error</span>);
+</code></pre><p>Promise 让异步结果变成了可以被传递、组合和等待的值。<code>then</code> 返回一个新的 Promise，所以链式调用可以把步骤重新“拉平”；<code>catch</code> 则让错误处理有了统一的位置。</p>
+<p>它的核心不是消灭回调，而是把回调从“手动嵌套”变成了由 Promise 管理的链。</p>
+<h2 id="section-3">模型三：async / await——用同步的写法组织异步</h2><p><code>async/await</code> 并没有取代 Promise。它只是给 Promise 加了一层更接近同步代码的语法糖。</p>
+<pre tabindex="0"><code class="hljs language-js"><span class="hljs-keyword">async</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">loadUser</span>(<span class="hljs-params">id</span>) {
+  <span class="hljs-keyword">if</span> (!id) <span class="hljs-keyword">throw</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">Error</span>(<span class="hljs-string">&#x27;缺少用户 ID&#x27;</span>);
+  <span class="hljs-keyword">await</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">Promise</span>(<span class="hljs-function">(<span class="hljs-params">resolve</span>) =&gt;</span> <span class="hljs-built_in">setTimeout</span>(resolve, <span class="hljs-number">300</span>));
+  <span class="hljs-keyword">return</span> { id, <span class="hljs-attr">name</span>: <span class="hljs-string">&#x27;小林&#x27;</span> };
+}
+
+<span class="hljs-keyword">async</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">main</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">try</span> {
+    <span class="hljs-keyword">const</span> user = <span class="hljs-keyword">await</span> <span class="hljs-title function_">loadUser</span>(<span class="hljs-number">42</span>);
+    <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">`你好，<span class="hljs-subst">${user.name}</span>`</span>);
+  } <span class="hljs-keyword">catch</span> (error) {
+    <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">error</span>(error);
+  }
+}
+
+<span class="hljs-title function_">main</span>();
+</code></pre><p>在 <code>async</code> 函数内部，我们可以像写同步代码一样使用 <code>await</code>，异常也可以用熟悉的 <code>try/catch</code> 处理。读代码的人不需要在脑子里维护一条回调链，顺序一目了然。</p>
+<p>但有两点值得记住：</p>
+<ul>
+<li><code>await</code> 会暂停当前 <code>async</code> 函数的执行，但不会阻塞整个线程。</li>
+<li>多个相互独立的异步任务，如果串行 <code>await</code>，会白白浪费时间；这种情况下应该用 <code>Promise.all</code> 让它们并行。</li>
+</ul>
+<pre tabindex="0"><code class="hljs language-js"><span class="hljs-keyword">const</span> [profile, posts] = <span class="hljs-keyword">await</span> <span class="hljs-title class_">Promise</span>.<span class="hljs-title function_">all</span>([<span class="hljs-title function_">loadProfile</span>(id), <span class="hljs-title function_">loadPosts</span>(id)]);
+</code></pre><h2 id="section-4">三者不是互相替代</h2><p>下面这张表是我现在选择写法时的简单判断：</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="数据表格"><table>
+<thead>
+<tr>
+<th>写法</th>
+<th>适合的场景</th>
+<th>需要留意的地方</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>回调</td>
+<td>一次性事件、旧接口、底层封装</td>
+<td>多层嵌套和错误处理容易失控</td>
+</tr>
+<tr>
+<td>Promise</td>
+<td>需要组合、传递或并行多个异步任务</td>
+<td>链太长时可读性会下降</td>
+</tr>
+<tr>
+<td>async/await</td>
+<td>有明显先后顺序的业务流程</td>
+<td>独立任务不要无意中串行等待</td>
+</tr>
+</tbody></table></div>
+<p>实际项目里，这三种写法经常同时存在。比如一个第三方库只接受回调，我们用 <code>new Promise</code> 包一层；业务流程里再用 <code>async/await</code> 去组织。理解它们各自在表达什么，比争论“哪种更好”重要得多。</p>
+<h2 id="section-5">最后：事件循环在背后做什么</h2><p>无论用哪种写法，JavaScript 依然只有一个调用栈。同步代码先执行完，才会处理任务队列里的回调；Promise 的回调会被放进微任务队列，在当前任务结束后尽快执行。</p>
+<p>所谓“异步”，不是同时做很多件事，而是<strong>在等待的时候，把线程让出来做别的，等结果准备好了再回来。</strong> 想清楚这一点，<code>await</code> 后面的代码为什么会稍后执行，就不再是一个需要死记硬背的规则了。</p>
+<blockquote>
+<p>语法会变，API 会变，但“如何描述未来才会发生的事”这个问题一直都在。找到适合自己的心智模型，比记住更多写法更有用。</p>
+</blockquote>
+</div>
+      <p class="post-endnote">谢谢你读到这里。</p>
+      <div class="post-end">
+        <span class="post-end-label">标签</span>
+        <a class="tag-chip" href="../tags.html#tag-12">JavaScript</a><a class="tag-chip" href="../tags.html#tag-1">前端</a>
+      </div>
+    </div>
+  </div>
+</article>
+
+<section class="post-footer" aria-label="文章结尾">
+  <div class="container narrow">
+    <div class="author-card">
+      <div class="author-avatar" aria-hidden="true">拾</div>
+      <div class="author-body">
+        <p class="author-card-label">Written by</p>
+        <h2>拾光人</h2>
+        <p>白天写代码，晚上写点字。相信缓慢积累的力量。</p>
+      </div>
+      <a class="author-link text-link" href="../about.html">关于我 <svg class="icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <nav class="post-nav" aria-label="相邻文章">
+      <a class="post-nav-item post-nav-item--prev" href="cooking-as-engineering.html"><span class="post-nav-label"><svg class="icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg> 上一篇</span><span class="post-nav-title">厨房里的工程学：从零做一顿饭的四个变量</span></a>
+    </nav>
+  </div>
+</section>
+  </main>
+  <footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="../index.html">
+    <span class="brand-seal" aria-hidden="true">拾</span>
+    <span class="brand-text">
+      <strong>拾光志</strong>
+      <small>SHIGUANG JOURNAL</small>
+    </span>
+    <span class="sr-only">首页</span>
+  </a>
+        <p class="footer-tagline">拾光志是一个关于代码、阅读与生活观察的独立博客。愿这里的文字，能陪你安静地读完几分钟。</p>
+        <div class="footer-socials"><a class="social-link" href="https://github.com/your-name" aria-label="GitHub" title="GitHub" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="currentColor" stroke="none"><path d="M12 .8C5.7.8.6 5.9.6 12.2c0 5 3.2 9.3 7.7 10.8.6.1.8-.2.8-.5v-2c-3.1.7-3.8-1.3-3.8-1.3-.5-1.3-1.2-1.7-1.2-1.7-1-.7.1-.7.1-.7 1.1.1 1.7 1.1 1.7 1.1 1 1.7 2.6 1.2 3.2.9.1-.7.4-1.2.7-1.5-2.5-.3-5.1-1.2-5.1-5.5 0-1.2.4-2.2 1.1-3-.1-.3-.5-1.4.1-2.9 0 0 1-.3 3.1 1.2a10.8 10.8 0 0 1 5.6 0c2.1-1.5 3.1-1.2 3.1-1.2.6 1.5.2 2.6.1 2.9.7.8 1.1 1.8 1.1 3 0 4.3-2.6 5.2-5.1 5.5.4.3.8 1 .8 2.1v3.1c0 .3.2.6.8.5a11.4 11.4 0 0 0 7.7-10.8C23.4 5.9 18.3.8 12 .8Z"/></svg></a><a class="social-link" href="mailto:hello@example.com" aria-label="邮箱" title="邮箱"><svg class="icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a><a class="social-link" href="../feed.xml" aria-label="RSS 订阅" title="RSS 订阅"><svg class="icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle cx="5" cy="19" r="1.5" fill="currentColor" stroke="none"/></svg></a></div>
+      </div>
+      <div class="footer-col">
+        <h3>浏览</h3>
+        <ul><li><a href="../index.html">首页</a></li><li><a href="../archive.html">归档</a></li><li><a href="../tags.html">标签</a></li><li><a href="../about.html">关于</a></li></ul>
+      </div>
+      <div class="footer-col footer-col--recent">
+        <h3>最近更新</h3>
+        <ul class="footer-posts"><li><a href="../posts/building-blog-on-github-pages.html">把博客安放在 GitHub Pages：一份零成本的长期主义实践</a></li><li><a href="../posts/reading-order.html">在信息洪流里，重建自己的阅读秩序</a></li><li><a href="../posts/css-container-queries.html">CSS 容器查询入门：让组件真正学会自适应</a></li></ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 拾光志 · 慢一点，把日子写成文章。</p>
+      <p>用 Markdown 写作 · 在 GitHub Pages 生长</p>
+    </div>
+  </div>
+</footer>
+  <button class="to-top" id="toTop" type="button" aria-label="回到顶部" title="回到顶部"><svg class="icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+  <dialog class="search-dialog" id="searchDialog" aria-labelledby="searchTitle">
+  <div class="search-panel">
+    <h2 class="sr-only" id="searchTitle">搜索文章</h2>
+    <div class="search-bar" role="search">
+      <svg class="icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4.2-4.2"/></svg>
+      <input id="searchInput" type="search" placeholder="搜索标题、标签或关键词…" aria-label="搜索文章" autocomplete="off" spellcheck="false" enterkeyhint="search">
+      <button class="search-close" id="searchClose" type="button" aria-label="关闭搜索">关闭</button>
+    </div>
+    <div class="search-body">
+      <p class="search-hint" id="searchHint">输入关键词开始搜索，或试试这些标签：</p>
+      <div class="search-suggestions" id="searchSuggestions"></div>
+      <div class="search-results" id="searchResults" aria-live="polite"></div>
+    </div>
+  </div>
+</dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="../assets/js/search-index.js" defer></script>
+  <script src="../assets/js/main.js" defer></script>
+</body>
+</html>

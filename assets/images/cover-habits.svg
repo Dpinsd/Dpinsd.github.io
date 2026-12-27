@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="1200" height="760">
+  <defs>
+    <pattern id="habit-dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.4" fill="#26221c" opacity="0.12"/>
+    </pattern>
+    <g id="habit-done">
+      <rect width="62" height="62" rx="14" fill="#c45635" stroke="#26221c" stroke-width="3"/>
+      <path d="M16 32l11 11l20-24" fill="none" stroke="#fbf3e4" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g id="habit-todo">
+      <rect width="62" height="62" rx="14" fill="#fbf7ef" stroke="#26221c" stroke-opacity="0.26" stroke-width="3"/>
+    </g>
+    <g id="habit-min">
+      <rect width="62" height="62" rx="14" fill="#d6a24a" stroke="#26221c" stroke-width="3"/>
+      <circle cx="31" cy="31" r="7" fill="#26221c"/>
+    </g>
+    <g id="habit-rest">
+      <rect width="62" height="62" rx="14" fill="#e8decd" stroke="#26221c" stroke-opacity="0.18" stroke-width="3"/>
+      <path d="M18 31h26" stroke="#9b8f7d" stroke-width="5" stroke-linecap="round"/>
+    </g>
+    <g id="habit-final">
+      <rect width="62" height="62" rx="14" fill="#26221c" stroke="#26221c" stroke-width="3"/>
+      <path d="M16 32l11 11l20-24" fill="none" stroke="#e1b66c" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </defs>
+
+  <rect width="1200" height="760" fill="#f2eadb"/>
+  <rect width="1200" height="760" fill="url(#habit-dots)"/>
+  <rect x="36" y="36" width="1128" height="688" rx="24" fill="none" stroke="#26221c" stroke-opacity="0.15" stroke-width="2"/>
+
+  <!-- 90 -->
+  <text x="88" y="106" fill="#b4462b" font-family="'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="700" letter-spacing="5">A SMALL EXPERIMENT</text>
+  <text x="82" y="372" fill="#2b3228" font-family="'Songti SC','STSong','SimSun',Georgia,serif" font-size="296" font-weight="700" letter-spacing="-12">90</text>
+  <text x="94" y="424" fill="#766d60" font-family="'Helvetica Neue',Arial,sans-serif" font-size="19" font-weight="600" letter-spacing="6">DAYS OF SMALL STEPS</text>
+  <path d="M94 448h156" stroke="#bf4f32" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- calendar -->
+  <g transform="translate(552 148)">
+    <use href="#habit-done" x="0" y="0"/>
+    <use href="#habit-done" x="76" y="0"/>
+    <use href="#habit-min" x="152" y="0"/>
+    <use href="#habit-done" x="228" y="0"/>
+    <use href="#habit-rest" x="304" y="0"/>
+    <use href="#habit-done" x="380" y="0"/>
+
+    <use href="#habit-done" x="0" y="76"/>
+    <use href="#habit-min" x="76" y="76"/>
+    <use href="#habit-done" x="152" y="76"/>
+    <use href="#habit-todo" x="228" y="76"/>
+    <use href="#habit-done" x="304" y="76"/>
+    <use href="#habit-done" x="380" y="76"/>
+
+    <use href="#habit-todo" x="0" y="152"/>
+    <use href="#habit-done" x="76" y="152"/>
+    <use href="#habit-rest" x="152" y="152"/>
+    <use href="#habit-done" x="228" y="152"/>
+    <use href="#habit-done" x="304" y="152"/>
+    <use href="#habit-todo" x="380" y="152"/>
+
+    <use href="#habit-done" x="0" y="228"/>
+    <use href="#habit-rest" x="76" y="228"/>
+    <use href="#habit-done" x="152" y="228"/>
+    <use href="#habit-min" x="228" y="228"/>
+    <use href="#habit-done" x="304" y="228"/>
+    <use href="#habit-todo" x="380" y="228"/>
+
+    <use href="#habit-done" x="0" y="304"/>
+    <use href="#habit-rest" x="76" y="304"/>
+    <use href="#habit-done" x="152" y="304"/>
+    <use href="#habit-todo" x="228" y="304"/>
+    <use href="#habit-done" x="304" y="304"/>
+    <use href="#habit-final" x="380" y="304"/>
+  </g>
+
+  <!-- legend -->
+  <g transform="translate(704 588)">
+    <rect width="20" height="20" rx="5" fill="#c45635" stroke="#26221c" stroke-width="2.5"/>
+    <text x="30" y="16" fill="#5d5549" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="15">完成</text>
+    <rect x="92" width="20" height="20" rx="5" fill="#d6a24a" stroke="#26221c" stroke-width="2.5"/>
+    <circle cx="102" cy="10" r="3" fill="#26221c"/>
+    <text x="122" y="16" fill="#5d5549" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="15">最低限度</text>
+    <rect x="218" width="20" height="20" rx="5" fill="#e8decd" stroke="#26221c" stroke-opacity="0.35" stroke-width="2.5"/>
+    <path d="M224 10h8" stroke="#9b8f7d" stroke-width="3" stroke-linecap="round"/>
+    <text x="248" y="16" fill="#5d5549" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="15">休息日</text>
+  </g>
+
+  <!-- plant -->
+  <g>
+    <path d="M182 600c-6-64 2-112 20-162" fill="none" stroke="#3f513a" stroke-width="7" stroke-linecap="round"/>
+    <path d="M190 512c-40-14-60-44-62-80c36 10 58 38 62 80Z" fill="#52634a"/>
+    <path d="M198 486c34-22 52-52 52-90c-36 16-54 46-52 90Z" fill="#66795a"/>
+    <path d="M184 560c-38-8-62-32-72-64c34 4 60 28 72 64Z" fill="#66795a"/>
+    <path d="M192 548c32-16 50-42 52-76c-32 14-50 40-52 76Z" fill="#52634a"/>
+    <path d="M152 600h88l-14 94h-60Z" fill="#c45635" stroke="#26221c" stroke-width="5" stroke-linejoin="round"/>
+    <rect x="142" y="590" width="108" height="22" rx="11" fill="#d6a24a" stroke="#26221c" stroke-width="5"/>
+    <path d="M166 648h60" stroke="#fbf3e4" stroke-width="4" stroke-linecap="round" opacity="0.6"/>
+  </g>
+
+  <!-- note -->
+  <text x="356" y="626" fill="#26221c" font-family="'Songti SC','STSong','SimSun',Georgia,serif" font-size="32" font-weight="700">允许中断，</text>
+  <text x="356" y="672" fill="#26221c" font-family="'Songti SC','STSong','SimSun',Georgia,serif" font-size="32" font-weight="700">但别中断太久。</text>
+  <text x="704" y="662" fill="#766d60" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="17" letter-spacing="1">记录不是为了完美，</text>
+  <text x="704" y="690" fill="#766d60" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="17" letter-spacing="1">而是为了看见自己。</text>
+</svg>

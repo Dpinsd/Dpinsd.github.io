@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>页面走丢了 · 拾光志</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#f4efe5">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('sg-theme');
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.dataset.theme = saved;
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          document.documentElement.dataset.theme = 'dark';
+        }
+      } catch (error) {}
+    })();
+  </script>
+  <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f4efe5;
+      --ink: #211d18;
+      --ink-soft: #554c40;
+      --muted: #766d60;
+      --accent: #b4462b;
+      --accent-soft: #f0dbd0;
+      --line: #d9cebd;
+      --surface: #fffdf8;
+      --serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
+      --sans: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 20px;
+      background:
+        radial-gradient(circle at 78% 18%, rgba(180, 70, 43, 0.14), transparent 34%),
+        radial-gradient(circle at 12% 88%, rgba(82, 99, 74, 0.12), transparent 30%),
+        var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { width: min(760px, 100%); text-align: center; position: relative; }
+    .seal {
+      display: inline-grid;
+      place-items: center;
+      width: 52px;
+      height: 52px;
+      margin-bottom: 26px;
+      border-radius: 14px 14px 14px 4px;
+      background: var(--accent);
+      color: #fff8ed;
+      font-family: var(--serif);
+      font-size: 1.7rem;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.16);
+    }
+    .code {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(6rem, 22vw, 11rem);
+      font-weight: 700;
+      line-height: 0.95;
+      letter-spacing: -0.06em;
+      color: var(--accent);
+      opacity: 0.95;
+    }
+    .code::after {
+      content: "";
+      display: block;
+      width: 72px;
+      height: 4px;
+      margin: 24px auto 0;
+      border-radius: 99px;
+      background: var(--ink);
+    }
+    h1 {
+      margin: 28px 0 14px;
+      font-family: var(--serif);
+      font-size: clamp(1.9rem, 4vw, 2.8rem);
+      line-height: 1.35;
+      letter-spacing: 0.01em;
+    }
+    .lead {
+      max-width: 34rem;
+      margin: 0 auto;
+      color: var(--ink-soft);
+      font-size: 0.98rem;
+      text-wrap: balance;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 34px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 24px;
+      border: 1px solid var(--ink);
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn--primary { background: var(--ink); color: var(--bg); }
+    .btn--primary:hover { background: var(--accent); border-color: var(--accent); color: #fff8ed; }
+    .btn--ghost { color: var(--ink); background: transparent; border-color: var(--line); }
+    .btn--ghost:hover { border-color: var(--accent); color: var(--accent); background: var(--surface); }
+    .dots {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 44px;
+      color: var(--accent);
+      font-family: var(--serif);
+      font-size: 1.2rem;
+      letter-spacing: 0.3em;
+    }
+    footer {
+      margin-top: 46px;
+      color: var(--muted);
+      font-size: 0.76rem;
+      letter-spacing: 0.04em;
+    }
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #161411;
+      --ink: #f0e8da;
+      --ink-soft: #c8beb0;
+      --muted: #9e9382;
+      --accent: #e98466;
+      --accent-soft: #3a2620;
+      --line: #38312a;
+      --surface: #211e1a;
+    }
+    html[data-theme="dark"] body {
+      background:
+        radial-gradient(circle at 78% 18%, rgba(233, 132, 102, 0.12), transparent 34%),
+        radial-gradient(circle at 12% 88%, rgba(146, 183, 157, 0.08), transparent 30%),
+        var(--bg);
+    }
+    html[data-theme="dark"] .seal { color: #1b1512; }
+    html[data-theme="dark"] .btn--primary:hover { color: #1b1512; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <a class="seal" href="/" aria-label="拾光志 首页">拾</a>
+    <p class="code" aria-hidden="true">404</p>
+    <h1>这一页走丢了。</h1>
+    <p class="lead">它可能被移动、改名，或者从未存在过。不如回到首页，从最近的文章重新开始。</p>
+    <div class="actions">
+      <a class="btn btn--primary" href="/">返回首页</a>
+      <a class="btn btn--ghost" href="/archive.html">看看归档</a>
+    </div>
+    <div class="dots" aria-hidden="true">· · ·</div>
+    <footer>© 2026 拾光志 · 慢一点，把日子写成文章。</footer>
+  </main>
+</body>
+</html>
