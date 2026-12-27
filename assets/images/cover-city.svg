@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="1200" height="760">
+  <defs>
+    <linearGradient id="city-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f5e9d7"/>
+      <stop offset="0.65" stop-color="#f0d9c2"/>
+      <stop offset="1" stop-color="#e8cbb1"/>
+    </linearGradient>
+    <linearGradient id="city-water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c9b79e"/>
+      <stop offset="1" stop-color="#9da78f"/>
+    </linearGradient>
+    <pattern id="city-windows" width="26" height="34" patternUnits="userSpaceOnUse">
+      <rect x="7" y="9" width="10" height="14" rx="1.5" fill="#e1b66c" opacity="0.72"/>
+    </pattern>
+    <pattern id="city-windows-soft" width="22" height="30" patternUnits="userSpaceOnUse">
+      <rect x="6" y="8" width="8" height="12" rx="1.5" fill="#f4e6cf" opacity="0.42"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="760" fill="url(#city-sky)"/>
+  <rect x="36" y="36" width="1128" height="688" rx="24" fill="none" stroke="#26221c" stroke-opacity="0.16" stroke-width="2"/>
+
+  <!-- sun -->
+  <circle cx="872" cy="214" r="184" fill="none" stroke="#c45635" stroke-opacity="0.32" stroke-width="2" stroke-dasharray="4 11"/>
+  <circle cx="872" cy="214" r="144" fill="#c45635"/>
+  <circle cx="872" cy="214" r="144" fill="none" stroke="#9e3e24" stroke-opacity="0.28" stroke-width="2"/>
+
+  <!-- clouds -->
+  <g fill="#fbf2e2" opacity="0.8">
+    <rect x="142" y="166" width="190" height="34" rx="17"/>
+    <rect x="190" y="148" width="100" height="34" rx="17"/>
+    <rect x="566" y="314" width="130" height="26" rx="13"/>
+    <rect x="604" y="298" width="66" height="26" rx="13"/>
+  </g>
+
+  <!-- birds -->
+  <g fill="none" stroke="#26221c" stroke-width="3.4" stroke-linecap="round" opacity="0.8">
+    <path d="M314 104c9-9 17-9 26 0c9-9 17-9 26 0"/>
+    <path d="M380 78c7-7 13-7 20 0c7-7 13-7 20 0"/>
+    <path d="M344 160c5-5 10-5 15 0c5-5 10-5 15 0"/>
+  </g>
+
+  <!-- headline -->
+  <text x="78" y="128" fill="#8c4a30" font-family="'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="700" letter-spacing="5">CITY WALK / 06:00</text>
+  <text x="76" y="186" fill="#26221c" font-family="'Songti SC','STSong','SimSun',Georgia,serif" font-size="44" font-weight="700" letter-spacing="2">清晨，城市还没醒。</text>
+  <path d="M78 214h104" stroke="#c45635" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- distant skyline -->
+  <g fill="#c2b7a3" opacity="0.72">
+    <rect x="0" y="392" width="1200" height="228"/>
+    <rect x="86" y="300" width="74" height="250"/>
+    <rect x="172" y="340" width="58" height="210"/>
+    <rect x="250" y="274" width="84" height="276"/>
+    <rect x="356" y="344" width="66" height="206"/>
+    <rect x="446" y="308" width="52" height="242"/>
+    <rect x="512" y="256" width="78" height="294"/>
+    <rect x="612" y="336" width="54" height="214"/>
+    <rect x="686" y="292" width="88" height="258"/>
+    <rect x="794" y="350" width="52" height="200"/>
+    <rect x="866" y="318" width="68" height="232"/>
+    <rect x="954" y="364" width="58" height="186"/>
+    <rect x="1032" y="292" width="76" height="258"/>
+    <rect x="1120" y="334" width="80" height="216"/>
+  </g>
+  <path d="M738 290l44-50l44 50Z" fill="#c2b7a3" opacity="0.72"/>
+
+  <!-- mid skyline -->
+  <g>
+    <rect x="48" y="456" width="112" height="156" fill="#2b3228"/>
+    <rect x="48" y="456" width="112" height="156" fill="url(#city-windows-soft)"/>
+
+    <rect x="180" y="420" width="78" height="192" fill="#52634a"/>
+    <rect x="180" y="420" width="78" height="192" fill="url(#city-windows)"/>
+
+    <rect x="288" y="472" width="128" height="140" fill="#2b3228"/>
+    <rect x="288" y="472" width="128" height="140" fill="url(#city-windows-soft)"/>
+
+    <rect x="438" y="364" width="66" height="248" fill="#2b3228"/>
+    <path d="M438 364h66l-33-44Z" fill="#2b3228"/>
+    <path d="M471 300v22" stroke="#2b3228" stroke-width="4" stroke-linecap="round"/>
+    <rect x="438" y="388" width="66" height="214" fill="url(#city-windows)"/>
+
+    <rect x="522" y="446" width="92" height="166" fill="#52634a"/>
+    <rect x="522" y="446" width="92" height="166" fill="url(#city-windows)"/>
+
+    <rect x="636" y="412" width="76" height="200" fill="#2b3228"/>
+    <rect x="636" y="412" width="76" height="200" fill="url(#city-windows-soft)"/>
+    <rect x="636" y="412" width="76" height="12" fill="#c45635"/>
+
+    <rect x="736" y="486" width="126" height="126" fill="#2b3228"/>
+    <rect x="736" y="486" width="126" height="126" fill="url(#city-windows-soft)"/>
+
+    <rect x="900" y="436" width="82" height="176" fill="#52634a"/>
+    <rect x="900" y="436" width="82" height="176" fill="url(#city-windows)"/>
+
+    <rect x="1010" y="400" width="108" height="212" fill="#2b3228"/>
+    <rect x="1010" y="400" width="108" height="212" fill="url(#city-windows-soft)"/>
+    <path d="M1064 400V328" stroke="#2b3228" stroke-width="5" stroke-linecap="round"/>
+    <path d="M1064 328h34l12 16l-12 16h-34Z" fill="#c45635"/>
+  </g>
+
+  <!-- waterfront -->
+  <rect x="0" y="604" width="1200" height="156" fill="url(#city-water)"/>
+  <path d="M0 608h1200" stroke="#e4d5be" stroke-width="4" opacity="0.55"/>
+  <path d="M0 638h1200" stroke="#26221c" stroke-opacity="0.08" stroke-width="2"/>
+  <path d="M0 678h1200" stroke="#26221c" stroke-opacity="0.07" stroke-width="2"/>
+  <path d="M0 718h1200" stroke="#26221c" stroke-opacity="0.06" stroke-width="2"/>
+
+  <!-- sun reflection -->
+  <g fill="#c45635">
+    <rect x="786" y="626" width="172" height="12" rx="6" opacity="0.82"/>
+    <rect x="814" y="652" width="118" height="11" rx="5.5" opacity="0.7"/>
+    <rect x="842" y="678" width="64" height="10" rx="5" opacity="0.58"/>
+    <rect x="854" y="704" width="40" height="9" rx="4.5" opacity="0.46"/>
+    <rect x="760" y="730" width="210" height="9" rx="4.5" opacity="0.28"/>
+  </g>
+
+  <!-- small bridge -->
+  <path d="M112 640C228 570 364 570 486 640" fill="none" stroke="#2b3228" stroke-width="10" stroke-linecap="round"/>
+  <path d="M112 640v34M486 640v34" stroke="#2b3228" stroke-width="8" stroke-linecap="round"/>
+  <g stroke="#2b3228" stroke-width="4" opacity="0.6">
+    <path d="M160 610v30M214 590v50M270 580v60M330 580v60M386 590v50M440 610v30"/>
+  </g>
+  <path d="M112 606C232 528 368 528 488 606" fill="none" stroke="#2b3228" stroke-width="4" opacity="0.5"/>
+
+  <!-- little boat -->
+  <g transform="translate(664 656)">
+    <path d="M0 18C36 40 122 40 154 18L140 46H18Z" fill="#f4ead8" stroke="#26221c" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M76 20V-38" stroke="#26221c" stroke-width="4" stroke-linecap="round"/>
+    <path d="M76-34c26 8 42 20 54 36H76Z" fill="#c45635" stroke="#26221c" stroke-width="4" stroke-linejoin="round"/>
+    <circle cx="124" cy="0" r="10" fill="#26221c"/>
+    <path d="M124 10v18" stroke="#26221c" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <g fill="none" stroke="#f4ead8" stroke-width="3" stroke-linecap="round" opacity="0.55">
+    <path d="M618 714c22-8 42-8 64 0"/>
+    <path d="M866 702c20-8 38-8 58 0"/>
+  </g>
+
+  <!-- foreground railing -->
+  <g stroke="#2b3228" stroke-width="8" stroke-linecap="round" opacity="0.85">
+    <path d="M54 760V696M164 760V696M274 760V696"/>
+    <path d="M40 712h250"/>
+  </g>
+</svg>
